@@ -223,6 +223,8 @@ export const caseStudies = [
   label: 'Real-Time Voice AI & Conversational Intelligence',
   accent: 'orange',
   repo: 'https://github.com/vanshbhutani1405/BimaCheck-AI',
+  demo: 'https://drive.google.com/file/d/1TAusRqTyDXUOVc6B8ZZrA96CHAvCHkU9/view?usp=drivesdk',
+  demoLabel: 'Watch demo',
 
   summary: 'A real-time multilingual voice AI agent built to assess customer understanding of insurance policies through natural Hindi and Hinglish conversations. Combines speech recognition, LLM-powered intent detection and rule-based verification to identify discrepancies and potential mis-selling risks.',
 
