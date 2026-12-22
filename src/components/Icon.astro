@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'arrow-right' | 'arrow-up-right' | 'download' | 'github' | 'linkedin' | 'medium' | 'mail' | 'menu' | 'close' | 'network' | 'check' | 'sun' | 'moon';
+  name: 'cap' | 'trophy' | 'badge' | 'arrow-right' | 'arrow-up-right' | 'download' | 'github' | 'linkedin' | 'medium' | 'mail' | 'menu' | 'close' | 'network' | 'check' | 'sun' | 'moon';
   size?: number;
   strokeWidth?: number;
 }
@@ -8,6 +8,9 @@ interface Props {
 const { name, size = 20, strokeWidth = 1.65 } = Astro.props;
 
 const paths: Record<Props['name'], string> = {
+  cap: '<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/>',
+  trophy: '<path d="M6 3h12v6a6 6 0 0 1-12 0V3Zm0 2H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v6m-5 0h10"/>',
+  badge: '<circle cx="12" cy="9" r="7"/><path d="m9 9 2 2 4-4M8 15l-1 7 5-3 5 3-1-7"/>',
   'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
   'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"/>',
   download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19v2h14v-2"/>',

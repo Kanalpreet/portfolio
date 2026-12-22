@@ -1,0 +1,14 @@
+---
+const images = {
+  'regmind-ai': ['/regmind/comparison.webp',1916,906,'RegMind AI compares a video KYC clause with an RBI passage and marks it aligned.'],
+  'bimacheck-ai': ['/bimacheck-ai.webp',1896,912,'BimaCheck AI ready to start a voice verification session with conversation and microphone controls.'],
+  'ecohealth': ['/ecohealth.webp',1900,905,'EcoHealth example showing air quality, individual risk and a suggested outdoor time window.']
+} as const;
+interface Props { slug: string }
+const {slug} = Astro.props;
+const [src,width,height,alt] = images[slug as keyof typeof images];
+---
+<img {src} {width} {height} {alt} loading="lazy" decoding="async" />
+<style>
+  img{display:block;margin:1.6rem 0;width:100%;height:auto;border-radius:16px;box-shadow:0 10px 25px #11112620}
+</style>

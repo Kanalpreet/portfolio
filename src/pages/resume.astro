@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {profile,socialLinks,experience,education,achievements,certifications,caseStudies,expertise} from '../data/site';
+---
+<BaseLayout title={'Résumé | '+profile.name} description={profile.role}>
+  <article class="section shell">
+    <button class="button button-primary" type="button" id="print">Print / Save PDF</button>
+    <h1>{profile.name}</h1><strong>{profile.role}</strong>
+    <p>{profile.location && <>{profile.location} · </>}<a href={'mailto:'+profile.email}>{profile.email}</a>
+    {socialLinks.map(link=><> · <a href={link.href}>{link.label}</a></>)}</p>
+    <h2>Experience and training</h2>
+    {experience.map(job=><section><strong>{job.company} · {job.title} · {job.dates}</strong><p>{job.note}</p>{job.details?.slice(0,2).map(detail => <p>{detail}</p>)}</section>)}
+    <h2>Selected projects</h2>
+    {caseStudies.map(p=><section><strong><a href={p.href}>{p.title}</a> · {p.stack.join(' · ')}</strong> · <a href={p.repo}>GitHub</a><p>{p.contribution}</p></section>)}
+    <h2>Skills</h2>
+    {expertise.map(skill=><p><strong>{skill.title}</strong> — {skill.tools.join(', ')}</p>)}
+    <h2>Education and recognition</h2><p>{education}</p><p>{achievements}</p>
+    <p><strong>Certifications</strong> · {certifications}</p>
+  </article>
+</BaseLayout>
+<script>document.querySelector('#print')?.addEventListener('click',()=>window.print());</script>
+<style>
+  article{max-width:900px;line-height:1.55} h1{font-size:2.4em;margin-top:.5em} h2{font-size:1.5em;margin:1em 0 .4em}p{margin-bottom:.6em}a{text-decoration:underline}
+  @media print {
+    :global(body),article{color:black;background:white;font-size:9pt;line-height:1.25}
+    :global(body > :not(main)),button{display:none!important}
+    article{padding:0;width:100%}section{break-inside:avoid}
+  }
+</style>

@@ -1,128 +1,105 @@
 ---
-import Icon from './Icon.astro';
+import { caseStudies } from '../data/site';
+const demos = [
+  {slug:'bimacheck-ai', name:'Voice', color:'#ffb28d', prompt:'“Mera premium dedh lakh hai.”', steps:['Transcribe Hindi and Hinglish','Normalize the amount to ₹1,50,000','Compare with the policy premium','Record the amount match']},
+  {slug:'regmind-ai', name:'Retrieval', color:'#c5baff', prompt:'“What does the KYC direction require?”', steps:['Rewrite the question','Search by keyword and meaning','Merge ranked passages','Check the answer’s citations']},
+  {slug:'ecohealth', name:'Agents', color:'#74e2d0', prompt:'“When should I take my morning walk?”', steps:['Read the hourly forecast','Calculate risk in Python','Route to the activity planner','Review the suggested time window']},
+].map(d => ({...d, project:caseStudies.find(p=>p.slug===d.slug)!}));
 ---
-
-<div class="inference-demo" data-inference-demo>
+<aside class="inference-demo" data-workflows aria-label="Illustrated AI workflows">
   <div class="demo-chrome">
     <div class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-    <span>production_agent.py</span>
-    <span class="live-pill"><i></i> live</span>
+    <span>AI workflow preview</span>
+    <button data-toggle hidden>Pause</button>
   </div>
-
-  <div class="demo-body">
-    <div class="demo-prompt">
-      <span class="prompt-mark"><Icon name="network" size={15} /></span>
-      <p data-demo-query>Build a grounded answer from the strongest evidence.</p>
-      <button type="button" data-demo-run aria-label="Run another AI workflow">
-        Run <Icon name="arrow-right" size={14} />
-      </button>
+  <div class="inside">
+    <div class="choices" role="group" aria-label="Select a workflow">
+      {demos.map((d,i)=><button data-choice aria-pressed={i===0}>{d.name}</button>)}
     </div>
-
-    <div class="pipeline" role="group" aria-label="Animated retrieval augmented generation pipeline">
-      <div class="pipeline-line"><span></span></div>
-      <div class="pipeline-step is-active" data-demo-step>
-        <span class="step-index">01</span>
-        <strong>Retrieve</strong>
-        <small>hybrid search</small>
+    {demos.map((d,i)=><div data-scene hidden={i!==0} style={{'--tone':d.color}}>
+      <div class="heading">
+        <strong>{d.project.title}</strong>
+        <div class="signal" aria-hidden="true">{Array.from({length:19},(_,n)=><i style={{height:(8+Math.abs(Math.sin(n*1.8))*28)+'px','animation-delay':(-n*.13)+'s'}}/>)}</div>
       </div>
-      <div class="pipeline-step" data-demo-step>
-        <span class="step-index">02</span>
-        <strong>Rerank</strong>
-        <small>top evidence</small>
-      </div>
-      <div class="pipeline-step" data-demo-step>
-        <span class="step-index">03</span>
-        <strong>Reason</strong>
-        <small>structured output</small>
-      </div>
-      <div class="pipeline-step" data-demo-step>
-        <span class="step-index">04</span>
-        <strong>Verify</strong>
-        <small>grounding check</small>
-      </div>
-    </div>
-
-    <div class="demo-output">
-      <div class="output-head">
-        <span>Response trace</span>
-        <span class="output-ready"><Icon name="check" size={14} /> grounded</span>
-      </div>
-      <div class="trace-lines" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="demo-stats">
-        <span><small>precision</small><strong data-demo-precision>94.2%</strong></span>
-        <span><small>latency</small><strong data-demo-latency>680ms</strong></span>
-        <span><small>sources</small><strong data-demo-sources>08</strong></span>
-      </div>
-    </div>
-    <p class="sr-only" role="status" aria-live="polite" data-demo-status></p>
+      <p>{d.prompt}</p>
+      <ol>{d.steps.map((step,j)=><li><span>0{j+1}</span>{step}</li>)}</ol>
+      <a href={d.project.href}>Explore {d.project.title} &rarr;</a>
+    </div>)}
   </div>
-
-  <span class="demo-orbit orbit-one" aria-hidden="true">RAG</span>
-  <span class="demo-orbit orbit-two" aria-hidden="true">agents</span>
-</div>
-
+</aside>
 <script>
-  const setupInferenceDemo = () => {
-    const demos = document.querySelectorAll<HTMLElement>('[data-inference-demo]:not([data-ready])');
-    demos.forEach((demo) => {
-      demo.dataset.ready = 'true';
-      const button = demo.querySelector<HTMLButtonElement>('[data-demo-run]');
-      const query = demo.querySelector<HTMLElement>('[data-demo-query]');
-      const precision = demo.querySelector<HTMLElement>('[data-demo-precision]');
-      const latency = demo.querySelector<HTMLElement>('[data-demo-latency]');
-      const sources = demo.querySelector<HTMLElement>('[data-demo-sources]');
-      const status = demo.querySelector<HTMLElement>('[data-demo-status]');
-      const steps = [...demo.querySelectorAll<HTMLElement>('[data-demo-step]')];
-      if (!button || !query || !precision || !latency || !sources) return;
-
-      const runs = [
-        { query: 'Build a grounded answer from the strongest evidence.', precision: '94.2%', latency: '680ms', sources: '08' },
-        { query: 'Route this request to the best model for the job.', precision: '96.1%', latency: '420ms', sources: '05' },
-        { query: 'Turn this call into clear, evidence-backed coaching.', precision: '93.8%', latency: '510ms', sources: '12' },
-      ];
-      let runIndex = 0;
-      let timers: number[] = [];
-
-      button.addEventListener('click', () => {
-        timers.forEach(window.clearTimeout);
-        timers = [];
-        runIndex = (runIndex + 1) % runs.length;
-        demo.classList.remove('is-complete');
-        steps.forEach((step) => step.classList.remove('is-active', 'is-done'));
-        button.disabled = true;
-        demo.setAttribute('aria-busy', 'true');
-        if (status) status.textContent = 'Running AI workflow.';
-
-        steps.forEach((step, index) => {
-          timers.push(window.setTimeout(() => {
-            if (index > 0) {
-              steps[index - 1].classList.remove('is-active');
-              steps[index - 1].classList.add('is-done');
-            }
-            step.classList.add('is-active');
-          }, index * 330));
+  function setupWorkflow() {
+    const card = document.querySelector<HTMLElement>('[data-workflows]');
+    if (!card || card.dataset.ready) return;
+    card.dataset.ready = 'true';
+    const scenes = [...card.querySelectorAll<HTMLElement>('[data-scene]')];
+    const buttons = [...card.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+    const toggle = card.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = motion.matches;
+    let active = 0, step = 0;
+    let timer: number | undefined;
+    const render = () => {
+      window.clearTimeout(timer);
+      card.classList.toggle('playing', !paused);
+      toggle.textContent = paused ? 'Play' : 'Pause';
+      scenes.forEach((scene,i)=>{
+        scene.hidden = i !== active;
+        buttons[i].setAttribute('aria-pressed', String(i===active));
+        scene.querySelectorAll('li').forEach((row,j)=>{
+          row.classList.toggle('current', j===step);
+          row.classList.toggle('done', j<step);
         });
-
-        timers.push(window.setTimeout(() => {
-          const run = runs[runIndex];
-          steps.at(-1)?.classList.remove('is-active');
-          steps.at(-1)?.classList.add('is-done');
-          query.textContent = run.query;
-          precision.textContent = run.precision;
-          latency.textContent = run.latency;
-          sources.textContent = run.sources;
-          demo.classList.add('is-complete');
-          demo.removeAttribute('aria-busy');
-          if (status) status.textContent = `Workflow complete. Precision ${run.precision}, latency ${run.latency}, using ${run.sources} sources.`;
-          button.disabled = false;
-        }, steps.length * 330));
       });
+      if (!paused) timer = window.setTimeout(()=>{
+        if (++step > 4) {
+          active = (active+1)%scenes.length;
+          step = 0;
+        }
+        render();
+      },step===4 ? 2200 : 1550);
+    };
+    buttons.forEach((button,i)=>button.onclick=()=>{active=i;step=0;render()});
+    toggle.hidden=false;
+    toggle.onclick=()=>{paused=!paused;render()};
+    card.addEventListener('focusin', event=>{
+      if(event.target instanceof HTMLAnchorElement){paused=true;render()}
     });
-  };
-  setupInferenceDemo();
-  document.addEventListener('astro:page-load', setupInferenceDemo);
+    motion.onchange=()=>{paused=motion.matches;render()};
+    document.addEventListener('astro:before-swap', () => {
+      window.clearTimeout(timer);
+      motion.onchange = null;
+    }, { once: true });
+    render();
+  }
+  setupWorkflow();
+  document.addEventListener('astro:page-load', setupWorkflow);
 </script>
+<style>
+  .inference-demo{min-height:0;height:auto;color:#fff}
+  .demo-chrome{color:#ddd;font-size:.72rem}
+  button{background:transparent;color:inherit;cursor:pointer;border:none;min-height:40px}
+  [data-toggle]{justify-self:end;color:#9ce9db}
+  .inside{padding:clamp(16px,3vw,36px)}
+  .choices{display:flex;border-radius:30px;background:#ffffff10;padding:4px}
+  .choices button{flex:1;border-radius:28px;font-size:.82rem}
+  [aria-pressed=true]{background:#fffaf2;color:#18151f;font-weight:700}
+  .heading{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px;gap:8px}
+  strong{font:550 clamp(1.6rem,3vw,2.6rem) var(--font-serif)}
+  p{color:#ddd;min-height:3.3em;line-height:1.5}
+  .signal{display:flex;align-items:center;gap:2px;height:40px}
+  .signal i{width:3px;border-radius:4px;background:var(--tone)}
+  li{display:flex;align-items:center;gap:14px;min-height:48px;border-top:1px solid #ffffff20;color:#ccc;font-size:.91rem}
+  li span{font: .75rem var(--font-mono)}
+  .current,.done span,a{color:var(--tone)}
+  .current span{border-bottom:2px solid}
+  a{display:inline-block;margin-top:22px;font-weight:650}
+  a:hover{text-decoration:underline}
+  @media(prefers-reduced-motion:no-preference){
+    .playing .signal i{animation:equalize .85s ease-in-out infinite alternate}
+    li{transition:color .3s,transform .3s}
+    .current{transform:translateX(5px)}
+  }
+  @keyframes equalize{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
+  @media(max-width:480px){.signal i:nth-child(n+11){display:none}.choices button{font-size:.73rem;padding:0 3px}}
+</style>

@@ -5,13 +5,14 @@ const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL 
 
 export default defineConfig({
   site,
+  devToolbar: { enabled: false },
   output: 'static',
   compressHTML: true,
   trailingSlash: 'never',
   markdown: {
     syntaxHighlight: false,
   },
-  integrations: [sitemap({
+  integrations: new URL(site).hostname === 'example.com' ? [] : [sitemap({
     namespaces: {
       news: false,
       video: false,

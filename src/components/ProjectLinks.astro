@@ -1,0 +1,11 @@
+---
+import type {caseStudies} from '../data/site';
+interface Props {project: typeof caseStudies[number], detail?:boolean}
+const {project,detail} = Astro.props;
+---
+<div class="links">
+  {!detail && <a href={project.href}>Read case study<span class="sr-only"> for {project.title}</span> &rarr;</a>}
+  <a href={project.repo}>GitHub<span class="sr-only"> for {project.title}</span> &rarr;</a>
+  {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer">Live demo &nearr;</a>}
+</div>
+<style>.links{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1.25rem;font-weight:650}.links a:hover{text-decoration:underline}</style>

@@ -1,7 +1,6 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import DemoPromotion from '../components/DemoPromotion.astro';
 import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource-variable/newsreader/wght.css';
 import '@fontsource-variable/newsreader/wght-italic.css';
@@ -22,15 +21,15 @@ interface Props {
 const {
   title = `${profile.name} — ${profile.role}`,
   description = profile.bio,
-  image = '/og-cover.png',
-  imageAlt = `${profile.name}, ${profile.role} — portfolio preview`,
+  image,
   type = 'website',
   noindex = false,
   schema,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = new URL(image, Astro.site);
+const hasOrigin = Astro.site?.hostname !== 'example.com';
+const canonical = hasOrigin ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const imageUrl = image && new URL(image, Astro.site);
 const siteUrl = new URL('/', Astro.site).toString();
 const personId = new URL('/#person', Astro.site).toString();
 const personSchema = {
@@ -40,14 +39,13 @@ const personSchema = {
   jobTitle: profile.role,
   description: profile.bio,
   url: siteUrl,
-  image: new URL(profile.portrait, Astro.site).toString(),
   email: `mailto:${profile.email}`,
   sameAs: socialLinks.map((item) => item.href),
-  knowsAbout: ['Generative AI', 'Retrieval-augmented generation', 'Agentic AI', 'Machine learning systems', 'MLOps', 'AI product engineering'],
-  homeLocation: {
+  knowsAbout: ['Generative AI', 'Retrieval-augmented generation', 'Agentic AI', 'Machine learning systems', 'Voice AI', 'AI product engineering'],
+  homeLocation: profile.location ? {
     '@type': 'Place',
     name: profile.location,
-  },
+  } : undefined,
 };
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -69,7 +67,7 @@ const profilePageSchema = {
   mainEntity: personSchema,
 };
 const pageSchema = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
-const jsonLd = noindex
+const jsonLd = noindex || !hasOrigin
   ? []
   : [
       websiteSchema,
@@ -102,30 +100,24 @@ const jsonLd = noindex
     <meta name="theme-color" content="#f5f0e8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111016" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="canonical" href={canonical} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {hasOrigin && <link rel="sitemap" href="/sitemap-index.xml" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/pdf" href={profile.resume} title={`${profile.name} resume`} />
+    <link rel="alternate" type="text/html" href={profile.resume} title={`${profile.name} resume`} />
     <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={`${profile.name} — Portfolio`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:secure_url" content={imageUrl} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={imageAlt} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content={imageAlt} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
 
     {jsonLd.map((entry) => <script is:inline type="application/ld+json" set:html={serializeJsonLd(entry)} />)}
   </head>
@@ -133,7 +125,6 @@ const jsonLd = noindex
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="page-noise" aria-hidden="true"></div>
     <Header />
-    <DemoPromotion />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>

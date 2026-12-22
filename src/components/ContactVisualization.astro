@@ -1,0 +1,103 @@
+<contact-sphere aria-hidden="true"><canvas></canvas></contact-sphere>
+<style>
+  contact-sphere {display:block;width:100%;max-width:410px;justify-self:center;aspect-ratio:1;pointer-events:none}
+  canvas {display:block;width:100%;height:100%}
+  @media(max-width:800px){contact-sphere{display:none}}
+</style>
+<script>
+  class ContactSphere extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      this.cleanup?.();
+      const canvas = this.querySelector('canvas')!;
+      const ctx = canvas.getContext('2d');
+      const panel = this.closest('section');
+      if (!ctx || !panel) return;
+
+      // Fibonacci lattice. Compute neighbors once in object space.
+      const points = Array.from({length:96}, (_,i) => {
+        const y = 1 - (2*i+1)/96;
+        const r = Math.sqrt(1-y*y);
+        const a = i*Math.PI*(3-Math.sqrt(5));
+        return {x:r*Math.cos(a),y,z:r*Math.sin(a)};
+      });
+      const edges: [number,number][] = [];
+      points.forEach((p,i)=>points.forEach((q,j)=>{
+        if(j>i && Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z)<.427) edges.push([i,j]);
+      }));
+
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let visible=false, frame=0, last=0, time=0, yaw=0, tilt=0, targetX=0, targetY=0;
+      function draw(){
+        if(!ctx) return;
+        const angle=time*.095+yaw, pitch=.28+tilt;
+        const c=Math.cos(angle), s=Math.sin(angle), u=Math.cos(pitch), v=Math.sin(pitch);
+        ctx.clearRect(0,0,400,400);
+        const nodes=points.map(p=>{
+          const z=p.z*c-p.x*s, depth=z*u+p.y*v;
+          const scale=173/(1-depth*.21);
+          return {x:200+(p.x*c+p.z*s)*scale,y:200+(p.y*u-z*v)*scale,d:(1+depth)/2};
+        });
+        ctx.lineWidth=.85;
+        ctx.strokeStyle='#b8a5ff';
+        for(const [i,j] of edges){
+          const a=nodes[i], b=nodes[j];
+          ctx.globalAlpha=.08+.19*(a.d+b.d);
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+        nodes.forEach(({x,y,d},i)=>{
+          ctx.globalAlpha=.32+.68*d;
+          ctx.fillStyle=i%17===0?'#79dfc6':d>.65?'#e0d7ff':'#a58bf9';
+          ctx.beginPath();ctx.arc(x,y,1.15+1.8*d,0,2*Math.PI);ctx.fill();
+        });
+        if(motion.matches) return;
+        for(const offset of [0,1.7]){
+          const t=(time+offset)/1.8, f=t%1;
+          const [i,j]=edges[(Math.floor(t)*37+15)%edges.length];
+          const a=nodes[i],b=nodes[j];
+          ctx.globalAlpha=Math.sin(f*Math.PI);
+          ctx.fillStyle='#a2fce3';
+          ctx.beginPath();ctx.arc(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,2.5,0,Math.PI*2);ctx.fill();
+        }
+      }
+      function animate(now:number){
+        frame=requestAnimationFrame(animate);
+        if(now-last<32) return;
+        time+=Math.min(60,now-last)/1000;last=now;
+        yaw+=(targetX-yaw)*.075;tilt+=(targetY-tilt)*.075;
+        draw();
+      }
+      function sync(){
+        cancelAnimationFrame(frame);
+        if(!visible || document.hidden || !canvas.width) return;
+        draw();
+        if(!motion.matches) frame=requestAnimationFrame(animate);
+      }
+      const resize=new ResizeObserver(([entry])=>{
+        const size=Math.round(entry.contentRect.width*Math.min(2,window.devicePixelRatio));
+        canvas.width=canvas.height=size;
+        ctx.setTransform(size/400,0,0,size/400,0,0);
+        sync();
+      });
+      const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
+      const controller=new AbortController();
+      const options={signal:controller.signal};
+      panel.addEventListener('pointermove',e=>{
+        if(e.pointerType!=='mouse'||motion.matches) return;
+        const box=panel.getBoundingClientRect();
+        targetX=((e.clientX-box.left)/box.width-.5)*.6;
+        targetY=((e.clientY-box.top)/box.height-.5)*.45;
+      },options);
+      panel.addEventListener('pointerleave',()=>{targetX=targetY=0},options);
+      document.addEventListener('visibilitychange',sync,options);
+      motion.addEventListener('change',sync,options);
+      resize.observe(this);observer.observe(this);
+      this.cleanup=()=>{
+        cancelAnimationFrame(frame);controller.abort();resize.disconnect();observer.disconnect();
+      };
+    }
+    disconnectedCallback(){this.cleanup?.()}
+  }
+  if(!customElements.get('contact-sphere')) customElements.define('contact-sphere',ContactSphere);
+</script>
