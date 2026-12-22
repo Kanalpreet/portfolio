@@ -13,7 +13,7 @@ export const profile = {
   location: '',
   availability: 'Open to AI engineering internships and entry-level roles',
   email: 'kanalpreetk@gmail.com',
-  resume: 'https://drive.google.com/file/d/1c2IjSyABVNcWRI7PpWOub-purDinGaj9/view?usp=drivesdk',
+  resume: '/resume.pdf',
   bio: 'I’m an AI Engineer who enjoys turning ideas into working products. My interests lie in language models, intelligent agents and conversational AI. I’m particularly drawn to problems that require both AI experimentation and thoughtful software engineering.',
 };
 

@@ -5,7 +5,7 @@ import {profile,socialLinks,experience,education,achievements,aboutDetails,caseS
 <BaseLayout title={'Resume | '+profile.name} description={profile.role}>
   <article class="section shell">
     <button class="button button-primary" type="button" id="print">Print / Save PDF</button>
-    <a class="button button-ghost" href={profile.resume} target="_blank" rel="noopener noreferrer">View Resume on Google Drive ↗</a>
+    <a class="button button-ghost" href={profile.resume} target="_blank" rel="noopener noreferrer">View Resume (PDF) ↗</a>
     <h1>{profile.name}</h1><strong>{profile.role}</strong>
     <p>{profile.location && <>{profile.location} · </>}<a href={'mailto:'+profile.email}>{profile.email}</a>
     {socialLinks.map(link=><> · <a href={link.href}>{link.label}</a></>)}</p>
