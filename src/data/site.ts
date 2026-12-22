@@ -160,10 +160,10 @@ export const aboutDetails = {
     { title: 'Co-Founder · Upstarts Club' },
   ],
   certifications: [
-    { title: 'LangChain', issuer: 'LangChain Academy', url: 'https://academy.langchain.com/certificates/f2c9oy3fbw' },
-    { title: 'LangGraph', issuer: 'LangChain Academy', url: 'https://academy.langchain.com/certificates/ifwscy8h2z' },
-    { title: 'AI Fluency', issuer: 'Anthropic', url: 'http://verify.skilljar.com/c/t6e5oxtxkh67' },
-    { title: 'Prompt Engineering', issuer: 'AWS', url: 'https://drive.google.com/file/d/1I5Sfb8Rhf6ON4gbtczVaBkNXXHWbCQO3/view?usp=sharing' },
+    { title: 'LangChain', issuer: 'LangChain Academy', url: '/certificates/langchain.pdf' },
+    { title: 'LangGraph', issuer: 'LangChain Academy', url: '/certificates/langgraph.pdf' },
+    { title: 'AI Fluency', issuer: 'Anthropic', url: '/certificates/anthropic-ai-fluency.pdf' },
+    { title: 'Prompt Engineering', issuer: 'AWS', url: '/certificates/aws-prompt-engineering.pdf' },
   ] as Credential[],
 };
 
