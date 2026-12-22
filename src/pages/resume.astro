@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {profile,socialLinks,experience,education,achievements,certifications,caseStudies,expertise} from '../data/site';
+import {profile,socialLinks,experience,education,achievements,aboutDetails,caseStudies,expertise} from '../data/site';
 ---
-<BaseLayout title={'Résumé | '+profile.name} description={profile.role}>
+<BaseLayout title={'Resume | '+profile.name} description={profile.role}>
   <article class="section shell">
     <button class="button button-primary" type="button" id="print">Print / Save PDF</button>
+    <a class="button button-ghost" href={profile.resume} target="_blank" rel="noopener noreferrer">View Resume on Google Drive ↗</a>
     <h1>{profile.name}</h1><strong>{profile.role}</strong>
     <p>{profile.location && <>{profile.location} · </>}<a href={'mailto:'+profile.email}>{profile.email}</a>
     {socialLinks.map(link=><> · <a href={link.href}>{link.label}</a></>)}</p>
@@ -15,7 +16,9 @@ import {profile,socialLinks,experience,education,achievements,certifications,cas
     <h2>Skills</h2>
     {expertise.map(skill=><p><strong>{skill.title}</strong> — {skill.tools.join(', ')}</p>)}
     <h2>Education and recognition</h2><p>{education}</p><p>{achievements}</p>
-    <p><strong>Certifications</strong> · {certifications}</p>
+    <p><strong>Certifications</strong> · {aboutDetails.certifications.map(({title, issuer, url}, index) => (
+      <>{index > 0 && ' | '}<a href={url} target="_blank" rel="noopener noreferrer">{issuer === 'LangChain Academy' ? title : issuer + ' ' + title}</a></>
+    ))}</p>
   </article>
 </BaseLayout>
 <script>document.querySelector('#print')?.addEventListener('click',()=>window.print());</script>
@@ -23,7 +26,7 @@ import {profile,socialLinks,experience,education,achievements,certifications,cas
   article{max-width:900px;line-height:1.55} h1{font-size:2.4em;margin-top:.5em} h2{font-size:1.5em;margin:1em 0 .4em}p{margin-bottom:.6em}a{text-decoration:underline}
   @media print {
     :global(body),article{color:black;background:white;font-size:9pt;line-height:1.25}
-    :global(body > :not(main)),button{display:none!important}
+    :global(body > :not(main)),button,.button-ghost{display:none!important}
     article{padding:0;width:100%}section{break-inside:avoid}
   }
 </style>

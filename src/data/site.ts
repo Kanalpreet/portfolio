@@ -13,7 +13,7 @@ export const profile = {
   location: '',
   availability: 'Open to AI engineering internships and entry-level roles',
   email: 'kanalpreetk@gmail.com',
-  resume: '/resume',
+  resume: 'https://drive.google.com/file/d/1c2IjSyABVNcWRI7PpWOub-purDinGaj9/view?usp=drivesdk',
   bio: 'I’m an AI Engineer who enjoys turning ideas into working products. My interests lie in language models, intelligent agents and conversational AI. I’m particularly drawn to problems that require both AI experimentation and thoughtful software engineering.',
 };
 
@@ -28,7 +28,7 @@ export const contact = {
   emphasis: 'together.',
   description: 'Whether you’re building an AI product, looking for an engineer or simply want to exchange ideas, I’d love to hear from you.',
   primaryAction: 'Email Me',
-  secondaryAction: 'View Résumé',
+  secondaryAction: 'View Resume',
   copyLabel: 'Copy email address',
   copySuccess: 'Copied!',
   manualCopy: 'Copy the selected email manually.',
@@ -47,7 +47,7 @@ export const hero = {
   graduation: 'Class of 2027',
   availability: 'Available for internships and entry-level roles',
   primaryAction: 'View Projects',
-  secondaryAction: 'View Résumé',
+  secondaryAction: 'View Resume',
 };
 
 export const pageCopy = {
@@ -160,17 +160,16 @@ export const aboutDetails = {
     { title: 'Co-Founder · Upstarts Club' },
   ],
   certifications: [
-    { title: 'LangChain', issuer: 'LangChain Academy' },
-    { title: 'LangGraph', issuer: 'LangChain Academy' },
-    { title: 'AI Fluency', issuer: 'Anthropic' },
-    { title: 'Prompt Engineering', issuer: 'AWS' },
+    { title: 'LangChain', issuer: 'LangChain Academy', url: 'https://academy.langchain.com/certificates/f2c9oy3fbw' },
+    { title: 'LangGraph', issuer: 'LangChain Academy', url: 'https://academy.langchain.com/certificates/ifwscy8h2z' },
+    { title: 'AI Fluency', issuer: 'Anthropic', url: 'http://verify.skilljar.com/c/t6e5oxtxkh67' },
+    { title: 'Prompt Engineering', issuer: 'AWS', url: 'https://drive.google.com/file/d/1I5Sfb8Rhf6ON4gbtczVaBkNXXHWbCQO3/view?usp=sharing' },
   ] as Credential[],
 };
 
 // Existing short-form copy for the printable resume.
 export const education = 'B.Tech in Computer Science and Engineering (AI & ML) · IK Gujral Punjab Technical University, Kapurthala · 2023–2027 · CGPA 8.74/10';
 export const achievements = 'Gnani.ai shortlisted BimaCheck AI. I also received national-level hackathon recognition at NIT Hamirpur and co-founded Upstarts Club.';
-export const certifications = 'LangChain · LangGraph · Anthropic AI Fluency · AWS Prompt Engineering';
 
 export const caseStudies = [
 {
