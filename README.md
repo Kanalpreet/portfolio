@@ -1,81 +1,45 @@
-# LatentFolio Free
+# Kanalpreet Kaur | AI Engineering Portfolio
 
-An evidence-first Astro portfolio starter for AI, ML, and GenAI engineers. It helps technical professionals explain the problem, engineering decisions, evaluation method, and outcome behind their work—not just list tools.
+**LLM systems · Agentic AI · Voice AI**
 
-Created and maintained by [Dharani Eswaramurthi](https://github.com/Dharani-Eswaramurthi).
+I build AI systems where people can check how a decision was made. In RegMind AI, that means tracing an answer to a policy clause. In BimaCheck AI, it means comparing what a customer said with the terms of their insurance policy.
 
-[Explore the free live demo](https://latentfolio.vercel.app/) · [Compare Free and Pro](https://latentfolio-pro.netlify.app/template?utm_source=github&utm_medium=website&utm_campaign=latentfolio_2026_11)
+I'm open to AI engineering internships and entry-level roles. [LinkedIn](https://www.linkedin.com/in/kanalpreet-kaur-479079327) · [Email](mailto:kanalpreetk@gmail.com)
 
-> Every person, employer, project, and metric in the demo is fictional. Replace the sample content before publishing.
+## Featured projects
 
-## Included
+| Project | Engineering focus | Demo |
+| --- | --- | --- |
+| [EcoHealth](https://github.com/Kanalpreet/ecohealth) | A deterministic engine scores personal climate risk. AI agents explain which environmental factors drove the score. | [Open app](https://ecohealth-brown.vercel.app/) |
+| [BimaCheck AI](https://github.com/vanshbhutani1405/BimaCheck-AI) | A Hindi and Hinglish voice agent checks customers' understanding of insurance terms. Python rules flag discrepancies in the transcript. | [Watch video](https://drive.google.com/file/d/1TAusRqTyDXUOVc6B8ZZrA96CHAvCHkU9/view?usp=drivesdk) |
+| [RegMind AI](https://github.com/Kanalpreet/regmind-ai) | Hybrid search combines keyword and vector results to answer regulatory questions and identify policy conflicts with citations. | [Open app](https://regmind-ai.vercel.app/) |
 
-- One-page portfolio with hero, project snapshots, expertise, experience, writing, education, and contact sections
-- Interactive hero demonstration using lightweight browser JavaScript
-- Persistent light and dark themes with system-preference fallback
-- Responsive layouts, keyboard support, visible focus, and reduced-motion handling
-- Canonical URLs, Open Graph and X metadata, JSON-LD, sitemap, robots file, and `llms.txt`
-- Central profile and portfolio content in `src/data/site.ts`
-- Static Astro output, self-hosted fonts, and GitHub Actions build checks
+## Run the portfolio locally
 
-## Free and Pro
+This repository contains the static Astro site. Each featured project has its own repository linked above. The portfolio runs without API keys.
 
-| Free | Pro |
-|---|---|
-| One-page starter | Full portfolio product |
-| Project snapshots | Dedicated evidence-led case-study pages |
-| Interactive hero demo | Hero demo plus three-mode AI systems lab |
-| Core profile sections | Richer modules and release documentation |
-| MIT License | Commercial single-user license |
+Use Node.js 24 and npm. From the repository root, run
 
-**Have completed projects that need more room?** [LatentFolio Pro is $29 once](https://dharani96556.gumroad.com/l/latentfolio-pro?utm_source=github&utm_medium=website&utm_campaign=latentfolio_2026_11&utm_content=free_readme). It adds three detailed project examples, reusable evaluation/decision/limitation sections, the AI Systems Lab, and launch documentation. [Inspect a Pro case study](https://latentfolio-pro.netlify.app/work/support-copilot) before choosing. The Pro license covers your own personal portfolio; Free remains MIT-licensed.
-
-## Requirements
-
-- Node.js 22.23.4 or later
-- npm 10 or later
-
-## Start locally
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Run the production checks:
+Open the local URL printed by Astro. To update the profile, project descriptions, or demo links, edit [site.ts](src/data/site.ts). The homepage and case studies share [ProjectLinks.astro](src/components/ProjectLinks.astro). The [resume page](src/pages/resume.astro) is available at `/resume`.
 
-```bash
-npm test
-npm run audit
-npm run build
-npm run preview
-```
+## Check and deploy
 
-You can also start a new Astro project directly from this repository after it is public:
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Run JSON-LD serialization tests. |
+| `npm run audit` | Check dependencies for known vulnerabilities at low severity and above. |
+| `npm run build` | Run Astro diagnostics and generate the static site in `dist/`. |
+| `npm run preview` | Preview the production build locally. |
 
-```bash
-npm create astro@latest -- --template Dharani-Eswaramurthi/latentfolio
-```
+[GitHub Actions](.github/workflows/ci.yml) runs the tests, audit, and build on pull requests and pushes to `main`.
 
-## Customize
+For Vercel, import the repository with the Astro preset, use the repository root, and build with `npm run build`. The [Astro configuration](astro.config.mjs) uses Vercel's production URL for canonical links and the sitemap. Set `SITE_URL` to the full public origin if you use a custom domain.
 
-The seller's hosted demo includes an optional Pro comparison banner. Buyer/fork builds hide it by default. Set `TEMPLATE_DEMO=false` to explicitly disable it; `true` is for the creator's demo. It also activates for the exact creator-owned `SITE_URL` origin or Vercel production hostname `latentfolio.vercel.app` unless explicitly disabled. When `SITE_URL` is unset, Vercel builds use the platform's production hostname for canonical URLs.
+## Credits
 
-1. Replace the fictional profile, projects, experience, skills, writing, and education in `src/data/site.ts`.
-2. Replace `public/avatar-placeholder.svg`, `public/resume-placeholder.pdf`, `public/og-cover.svg`, and `public/og-cover.png`.
-3. Set `SITE_URL` to the exact public production origin in your deployment environment.
-4. Update the favicon and web manifest, then test every email and external link.
-5. Run `npm run build` and inspect the site on mobile and desktop in both themes.
-
-Do not publish claims or metrics you cannot substantiate. If work is confidential, describe the evaluation method and use an approved range or qualitative outcome.
-
-## Deploy
-
-The output is static and can be deployed to Vercel, Netlify, Cloudflare Pages, GitHub Pages, or another static host. For Vercel, import the repository, keep the Astro defaults, add `SITE_URL`, and redeploy so canonical and social URLs use the production origin.
-
-## License
-
-LatentFolio Free is available under the [MIT License](LICENSE). You may use, modify, and distribute it, including commercially, while preserving the copyright and license notice. The visible creator link is appreciated but not required by the MIT License.
-
-Third-party notices are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
+Adapted from LatentFolio Free, an MIT-licensed template by [Dharani Eswaramurthi](https://github.com/Dharani-Eswaramurthi). See [third-party notices](THIRD_PARTY_NOTICES.md) for fonts, icons, and dependencies.
